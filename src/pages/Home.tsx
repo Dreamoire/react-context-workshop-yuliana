@@ -1,11 +1,15 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import type Product from "../interfaces/product";
+import type Product from "../types/product";
+import { useTheme } from "../contexts/ThemeContext";
+
 
 function Home() {
 	const [products, setProducts] = useState<Product[]>([]);
 	const navigate = useNavigate();
 
+	const { theme, setTheme } = useTheme();
+	
 	useEffect(() => {
 		fetch("https://dummyjson.com/products")
 			.then((res) => res.json())
@@ -14,21 +18,17 @@ function Home() {
 
 	return (
 		<main>
-			<button type="button" onClick={() => {}} onKeyUp={() => {}}>
+			<button type="button" onClick={() => {setTheme('dark')}} onKeyUp={() => {}}>
 				Dark
 			</button>
-			<button
-				type="button"
-				onClick={() => {}}
-				onKeyUp={() => {}}
-			>
+			<button type="button" onClick={() => {setTheme('light')}} onKeyUp={() => {}}>
 				Light
 			</button>
 			{products.map((product: Product) => {
 				return (
 					<article
 						key={product.id}
-						className="dark"
+						className={theme}
 					>
 						<p>{product.title}</p>
 						<p>{product.price}</p>

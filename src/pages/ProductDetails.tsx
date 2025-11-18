@@ -1,9 +1,9 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
-import type Product from "../interfaces/product";
+import type Product from "../types/product";
 
 function ProductDetails() {
-  const { productId } = useParams();
+  	const { productId } = useParams();
 	const [product, setProduct] = useState<Product>();
 
 	useEffect(() => {

@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import type Product from "../types/product";
 import { useTheme } from "../contexts/ThemeContext";
+import { usePanier } from "../contexts/PanierContext";
+import Basket from "../components/Basket";
 
 
 function Home() {
@@ -9,6 +11,7 @@ function Home() {
 	const navigate = useNavigate();
 
 	const { theme, setTheme } = useTheme();
+	const { ajouter } = usePanier();
 	
 	useEffect(() => {
 		fetch("https://dummyjson.com/products")
@@ -24,6 +27,8 @@ function Home() {
 			<button type="button" onClick={() => {setTheme('light')}} onKeyUp={() => {}}>
 				Light
 			</button>
+
+				<Basket />
 			{products.map((product: Product) => {
 				return (
 					<article
@@ -41,14 +46,20 @@ function Home() {
 						</button>
 						<button
 							type="button"
-							onClick={() => {}}
+							onClick={() => {
+								ajouter({
+									id: product.id,
+									nom: product.title,
+									prix: product.price,
+								});
+							}}
 							onKeyUp={() => {}}
 						>
 							Ajouter au panier
 						</button>
 					</article>
 				);
-			})}
+			})}		
 		</main>
 	);
 }
